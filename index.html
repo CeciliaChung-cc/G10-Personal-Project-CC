@@ -244,7 +244,7 @@
       margin: 0;
     }
 
-    /* MEDIA COLUMN (PAGE 2 RIGHT & PAGE 3 LEFT MATCHING SPACE) */
+    /* MEDIA COLUMN (PAGE 2 RIGHT & PAGE 3 LEFT) */
     .home-media-column {
       display: flex;
       flex-direction: column;
@@ -274,15 +274,6 @@
       object-fit: contain;
       border-radius: 14px;
       display: block;
-    }
-
-    .home-photo-space-reserved {
-      width: 100%;
-      height: 530px;
-      max-height: 66vh;
-      border-radius: 22px;
-      background-color: rgba(255, 255, 255, 0.55);
-      border: 1.5px dashed var(--card-border-strong);
     }
 
     .home-image-caption {
@@ -1071,6 +1062,263 @@
       font-size: 13.5px;
       color: var(--text-muted);
     }
+
+    /* =========================================================================
+       VIEW 6: MY JOURNEY PAGE (CREAM YELLOW + VERTICAL SCROLL TIMELINE)
+       ========================================================================= */
+    #view-journey {
+      background-color: var(--hero-bg);
+      min-height: 100vh;
+    }
+
+    .journey-hero {
+      text-align: center;
+      padding: 130px 24px 64px;
+    }
+
+    .journey-hero-title {
+      font-size: clamp(54px, 9vw, 112px);
+      font-weight: 800;
+      margin: 0 0 14px 0;
+      color: var(--primary-navy);
+      line-height: 1.02;
+    }
+
+    .journey-hero-sub {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 1460px;
+      width: 94%;
+      margin: 0 auto;
+      padding: 20px 0 120px;
+    }
+
+    /* Center Vertical Line */
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 80px;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      background-color: var(--accent-blue);
+      border-radius: 999px;
+      opacity: 0.35;
+    }
+
+    .timeline-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 72px;
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .timeline-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Center Timeline Node Dot */
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      transform: translate(-50%, -50%);
+      background-color: var(--accent-blue);
+      border: 4px solid var(--hero-bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px var(--accent-blue);
+      z-index: 5;
+    }
+
+    /* White Bulb Card (matching Home Page style) */
+    .timeline-bulb {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      gap: 26px;
+      align-items: center;
+    }
+
+    /* Left-side entries: large photo near left edge, description near middle line */
+    .timeline-row.left .timeline-bulb {
+      grid-column: 1;
+      grid-template-columns: 310px 1fr;
+      text-align: right;
+    }
+
+    /* Right-side entries: description near middle line, large photo near right edge */
+    .timeline-row.right .timeline-bulb {
+      grid-column: 2;
+      grid-template-columns: 1fr 310px;
+      text-align: left;
+    }
+
+    .timeline-photo-box {
+      width: 310px;
+      height: 310px;
+      background-color: #f8fafc;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .timeline-photo-box:hover {
+      transform: scale(1.02);
+      border-color: var(--accent-blue);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
+    }
+
+    .timeline-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .timeline-photo-placeholder {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* FULL-SCREEN PHOTO LIGHTBOX MODAL */
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      cursor: zoom-out;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+    }
+
+    .photo-lightbox-content {
+      max-width: 90vw;
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: default;
+      position: relative;
+    }
+
+    .photo-lightbox-content img {
+      max-width: 84vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .photo-lightbox-caption {
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      text-align: center;
+    }
+
+    .photo-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .timeline-date-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+
+    .timeline-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px 0;
+    }
+
+    .timeline-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .timeline-container::before, .timeline-dot {
+        left: 24px;
+      }
+      .timeline-row {
+        grid-template-columns: 1fr;
+        padding-left: 44px;
+      }
+      .timeline-row.left .timeline-bulb,
+      .timeline-row.right .timeline-bulb {
+        grid-column: 1;
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .timeline-photo-box {
+        width: 100%;
+        height: 280px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1080,6 +1328,7 @@
     <div class="nav-brand" onclick="openHomePage()">NeuroFlex</div>
     <div class="nav-links">
       <button id="nav-home" class="nav-btn active" onclick="openHomePage()">HOME</button>
+      <button id="nav-journey" class="nav-btn" onclick="openJourneyPage()">MY JOURNEY</button>
       <button id="nav-exercises" class="nav-btn" onclick="openExerciseLibrary()">EXERCISES</button>
       <button id="nav-progress" class="nav-btn" onclick="openProgressPage()">PROGRESS</button>
     </div>
@@ -1121,13 +1370,13 @@
         </div>
       </div>
 
-      <!-- PAGE 3: LEFT RESERVED PHOTO SPACE & RIGHT WHITE BULB (RESEARCH GOAL) -->
+      <!-- PAGE 3: LEFT FINAL PRODUCT PHOTO & RIGHT WHITE BULB (RESEARCH GOAL) -->
       <div id="hero-page-3" class="snap-section grid-matrix-section">
         <div class="home-split-grid">
           <div class="home-media-column">
             <div class="home-photo-frame">
-  <img src="finalproduct.png" alt="NeuroFlex wearable hand rehabilitation glove prototype">
-</div>
+              <img src="finalproduct.png" alt="NeuroFlex wearable hand rehabilitation glove prototype">
+            </div>
           </div>
 
           <div class="white-bio-card">
@@ -1159,6 +1408,36 @@
 
     </div>
   </section>
+
+  <!-- =========================================================================
+       VIEW 6: MY JOURNEY PAGE
+       ========================================================================= -->
+  <section id="view-journey" class="view-section">
+    <div class="journey-hero">
+      <span class="pill-badge">G10 Personal Project Timeline</span>
+      <h1 class="journey-hero-title">My Journey</h1>
+  <p class="journey-hero-sub">From Summer to December 2026</p>
+
+<p class="journey-hero-sub journey-hero-spaced">
+    Explore my journey through the development of NeuroFlex.
+</p>
+
+<p class="journey-hero-sub">
+    Click on any photo to enlarge.
+</p>
+    </div>
+
+    <div class="timeline-container" id="journeyTimelineList"></div>
+  </section>
+
+  <!-- FULL-SCREEN LIGHTBOX FOR JOURNEY PHOTOS -->
+  <div id="photoLightbox" class="photo-lightbox" onclick="closeJourneyPhoto()">
+    <div class="photo-lightbox-content" onclick="event.stopPropagation()">
+      <button class="photo-lightbox-close" onclick="closeJourneyPhoto()" aria-label="Close photo">×</button>
+      <img id="lightboxImg" src="" alt="">
+      <div id="lightboxCaption" class="photo-lightbox-caption"></div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        VIEW 1: EXERCISE LIBRARY PAGE
@@ -1446,6 +1725,99 @@
   </section>
 
   <script>
+    const JOURNEY_ENTRIES = [
+      {
+        date: 'BME Summer Camp, 2026',
+        subtitle: 'The Inspiration Behind My Project',
+        photo: '1.png',
+        description: 'Participated in a Biomedical Engineering (BME) camp, where I created a prototype designed for a person with hand paralysis. This experience became the biggest inspiration for my personal project and sparked my interest in developing a rehabilitation device of my own.'
+      },
+      {
+        date: 'October 17, 2026',
+        subtitle: 'Understanding Stroke',
+        photo: '2.png',
+        description: 'Began researching the biomedical mechanisms behind stroke, including its causes, the differences between ischemic and hemorrhagic strokes, and how interrupted blood supply affects brain cells. I also explored how damage to the brain can lead to hemiparesis and difficulties with voluntary hand movements.'
+      },
+      {
+        date: 'October 23, 2026',
+        subtitle: 'Neural Pathways and Hand Movement',
+        photo: '3.png',
+        description: 'Researched how neural pathways, particularly the corticospinal tract (CST), control voluntary hand movements. Learned how signals travel from the brain to activate hand muscles and why recovering grip strength does not necessarily mean recovering independent finger control.'
+      },
+      {
+        date: 'October 25, 2026',
+        subtitle: 'Neuroplasticity and Motor Learning',
+        photo: '4.png',
+        description: 'Explored neuroplasticity and motor learning, focusing on how the nervous system adapts after injury. Learned about the importance of repetition, sensory feedback, and task-specific training in supporting post-stroke recovery.'
+      },
+      {
+        date: 'October 27, 2026',
+        subtitle: 'Post-Stroke Rehabilitation',
+        photo: '5.png',
+        description: "Researched how rehabilitation supports hand recovery after a stroke, including different rehabilitation approaches and the challenges patients may face when exercising at home. This helped me identify the importance of encouraging active movement and tracking patients' progress."
+      },
+      {
+        date: 'October 29, 2026',
+        subtitle: 'Exercise and Design Research',
+        photo: '6.png',
+        description: 'Investigated common hand rehabilitation exercises and movements, focusing on exercises that could be incorporated into my product. Decided to focus on tracking patients\' voluntary movements rather than physically assisting their hands.'
+      },
+      {
+        date: 'October 30, 2026',
+        subtitle: 'Sensor and Hardware Research',
+        photo: '7.png',
+        description: 'Researched wearable sensors, particularly flex sensors, and how they can detect finger bending. I also began learning the basics of Arduino, microcontrollers, breadboards, and wiring to understand how the glove could collect movement data.'
+      },
+      {
+        date: 'October 31, 2026',
+        subtitle: 'Existing Rehabilitation Platforms',
+        photo: '8.png',
+        description: 'Researched existing rehabilitation devices and platforms to identify features I could incorporate into NeuroFlex, such as exercise demonstrations, session summaries, progress tracking, and interactive feedback.'
+      },
+      {
+        date: 'November 2, 2026',
+        subtitle: 'Beginning Prototype and Platform Development',
+        photo: '9.png',
+        description: 'Purchased the gloves, flex sensors, and other materials needed for my prototype. Set up the Arduino wiring, downloaded Arduino IDE and VS Code, and began learning how to connect the sensors. I also started developing the website, creating its Home, Exercise, Progress, and Profile pages.'
+      },
+      {
+        date: 'November 4, 2026',
+        subtitle: 'Designing the Sensor Holders',
+        photo: '10.png',
+        description: 'Experimented with ways to attach the flex sensors to the glove without affecting their readings. Developed a mounting method using cable ties as supports, drilled holes into them for attachment, and designed the sensor holders using Fusion 360. I also continued developing the website.'
+      },
+      {
+        date: 'November 9, 2026',
+        subtitle: 'Assembling the Four Sensors',
+        photo: '11.png',
+        description: 'Learned how to assemble and connect all four flex sensors. Drilled holes into the cable ties, attached the finger holders to the glove, and tested their fit. I also edited the Arduino code to allow the sensors to work together.'
+      },
+      {
+        date: 'November 11, 2026',
+        subtitle: 'Improving Sensor Accuracy',
+        photo: '12.png',
+        description: "Identified an issue with inaccurate movement readings caused by the nonlinear response of the flex sensors. Instead of relying on a simple linear calibration, I adjusted the website's calculations so that the displayed movement percentages better corresponded to the measured finger movements. I also sewed the cable ties onto the glove and attached the sensors."
+      },
+      {
+        date: 'November 20, 2026',
+        subtitle: 'Extending the Wires',
+        photo: '13.png',
+        description: 'Soldered extensions onto the existing jumper wires to improve the wiring setup and provide more flexibility. Continued testing the prototype to ensure the sensors and connections functioned properly.'
+      },
+      {
+        date: 'November 25, 2026',
+        subtitle: 'Improving Wire Connections',
+        photo: '14.png',
+        description: 'Used a PCB screw terminal block to make the wires stiffer and more secure. Reconnected and rearranged the wires on the breadboard to improve the stability and organization of the hardware setup.'
+      },
+      {
+        date: 'November 30, 2026',
+        subtitle: 'Prototype Completion and Evaluation',
+        photo: '15.png',
+        description: 'Completed the main prototype and its accompanying website, bringing together the glove, sensors, Arduino connections, and website features. Reached the end of the development stage, evaluated the product using the measuring tools, and identified possible improvements.'
+      }
+    ];
+
     const BALL_OPTIONS = [
       {
         id: 'yellow',
@@ -1651,6 +2023,9 @@
       if (viewName === 'home') {
         document.getElementById('view-home').classList.add('active');
         document.getElementById('nav-home').classList.add('active');
+      } else if (viewName === 'journey') {
+        document.getElementById('view-journey').classList.add('active');
+        document.getElementById('nav-journey').classList.add('active');
       } else if (viewName === 'library') {
         document.getElementById('view-library').classList.add('active');
         document.getElementById('nav-exercises').classList.add('active');
@@ -1678,6 +2053,82 @@
       switchMainView('home');
       const snap = document.getElementById('snapContainer');
       if (snap) snap.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openJourneyPhoto(photoSrc, captionText) {
+      const modal = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      img.src = photoSrc;
+      img.alt = captionText;
+      caption.innerText = captionText;
+      modal.classList.add('open');
+    }
+
+    function closeJourneyPhoto() {
+      document.getElementById('photoLightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeJourneyPhoto();
+    });
+
+    function openJourneyPage() {
+      stopSessionTimer();
+      sessionRunning = false;
+      const list = document.getElementById('journeyTimelineList');
+      list.innerHTML = '';
+
+      JOURNEY_ENTRIES.forEach((entry, idx) => {
+        const isLeft = idx % 2 === 0;
+        const sideClass = isLeft ? 'left' : 'right';
+        const fullCaption = `${entry.date} — ${entry.subtitle}`;
+
+        const photoBox = document.createElement('div');
+        photoBox.className = 'timeline-photo-box';
+        photoBox.title = 'Click to view full photo';
+        photoBox.onclick = () => openJourneyPhoto(entry.photo, fullCaption);
+        photoBox.innerHTML = `
+          <img src="${entry.photo}" alt="${fullCaption}"
+               onerror="this.parentElement.onclick=null; this.parentElement.style.cursor='default'; this.outerHTML='<div class=\\'timeline-photo-placeholder\\'>Photo: ${entry.photo}</div>';">
+        `;
+
+        const textDiv = document.createElement('div');
+        textDiv.innerHTML = `
+          <h2 class="timeline-date-title">${entry.date}</h2>
+          <div class="timeline-subtitle">${entry.subtitle}</div>
+          <p class="timeline-desc">${entry.description}</p>
+        `;
+
+        const bulb = document.createElement('div');
+        bulb.className = 'timeline-bulb';
+        if (isLeft) {
+          bulb.appendChild(photoBox);
+          bulb.appendChild(textDiv);
+        } else {
+          bulb.appendChild(textDiv);
+          bulb.appendChild(photoBox);
+        }
+
+        const row = document.createElement('div');
+        row.className = `timeline-row ${sideClass}`;
+        row.innerHTML = `<div class="timeline-dot"></div>`;
+        row.appendChild(bulb);
+        list.appendChild(row);
+      });
+
+      switchMainView('journey');
+
+      // Reveal timeline entries one by one as you scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(item => {
+          if (item.isIntersecting) {
+            item.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.timeline-row').forEach(row => observer.observe(row));
     }
 
     function applyImageWithFallback(imgEl, exercise) {
@@ -1948,7 +2399,6 @@
         const base = sensorBaselines[idx];
         return Math.max(base + 60, val);
       });
-      // Maintain proportional 50% midpoint curve unless user overrides it with Set 50% Half Bend
       sensorHalfValues = sensorFullValues.map((full, idx) => {
         const base = sensorBaselines[idx];
         return base + 0.965 * (full - base);
@@ -2010,8 +2460,6 @@
       }
     }
 
-    // Scale activeCircle linearly across the entire 0%–100% physical bend range
-    // and place targetRing at the exact radius corresponding to currentTarget%
     function updateVisualGauge(movementPercent) {
       const activeCircle = document.getElementById('activeCircle');
       const targetRing = document.getElementById('targetRing');
@@ -2031,21 +2479,15 @@
       activeCircle.style.fill = clampedPct >= currentTarget ? '#059669' : '#0284c7';
     }
 
-    // Maps non-linear voltage-divider ADC values (~4 at rest, ~970 at 50% bend, ~1005 at 100% bend)
-    // onto a true 0%–100% physical hand movement scale.
     function mapSensorAdcToBendPercent(rawVal, restAdc, halfAdc, fullAdc) {
       const totalSpan = fullAdc - restAdc;
       if (totalSpan <= 10) return 0;
 
-      // Normalized raw voltage ratio x in [0, 1]
       const x = Math.max(0, Math.min(1, (rawVal - restAdc) / totalSpan));
       if (x <= 0) return 0;
       if (x >= 1) return 100;
 
-      // Midpoint ratio x50 (e.g., (970 - 4) / (1005 - 4) = 0.9650)
       const x50 = Math.max(0.05, Math.min(0.995, (halfAdc - restAdc) / totalSpan));
-
-      // Solve x50^exponent = 0.5 so half-bend maps accurately to 50%
       const exponent = Math.log(0.5) / Math.log(x50);
       return Math.pow(x, exponent) * 100;
     }
@@ -2089,7 +2531,6 @@
         }
       }
 
-      // Smooth rapid 1-bit ADC jitter near full bend while staying responsive
       smoothedMovementPct = (0.4 * rawCombinedPct) + (0.6 * smoothedMovementPct);
       if (rawCombinedPct < 1.5) smoothedMovementPct = 0;
 
