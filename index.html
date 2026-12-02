@@ -2090,17 +2090,14 @@
         const sideClass = isLeft ? 'left' : 'right';
         const fullCaption = `${entry.date} — ${entry.subtitle}`;
 
-       if (entry.photo) {
-          const photoBox = document.createElement('div');
-          photoBox.className = 'timeline-photo-box';
-          photoBox.title = 'Click to view full photo';
-          photoBox.onclick = () => openJourneyPhoto(entry.photo, fullCaption);
-          photoBox.innerHTML = `
-            <img src="${entry.photo}" alt="${entry.subtitle}"
-                 onerror="this.parentElement.onclick=null; this.parentElement.style.cursor='default'; this.outerHTML='<div class=\\'timeline-photo-placeholder\\'>Photo: ${entry.photo}</div>';">
-          `;
-          card.appendChild(photoBox);
-        }
+        const photoBox = document.createElement('div');
+        photoBox.className = 'timeline-photo-box';
+        photoBox.title = 'Click to view full photo';
+        photoBox.onclick = () => openJourneyPhoto(entry.photo, fullCaption);
+        photoBox.innerHTML = `
+          <img src="${entry.photo}" alt="${fullCaption}"
+               onerror="this.parentElement.onclick=null; this.parentElement.style.cursor='default'; this.outerHTML='<div class=\\'timeline-photo-placeholder\\'>Photo: ${entry.photo}</div>';">
+        `;
 
         const textDiv = document.createElement('div');
         textDiv.innerHTML = `
